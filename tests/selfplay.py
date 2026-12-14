@@ -11,6 +11,7 @@ everything ("all") and once with per-player views ("split", as online). Fails wh
   - the two runs differ (same seed + answers must give the same duel);
   - routing is wrong (a prompt sent to the other player, a player's private hint sent to the opponent);
   - a LEAK: a player saw a card code before it was ever public in the "all" run and it isn't in their own deck.
+  - a face-down position change shows the card's code to the player who doesn't control it.
 tests/replay_check.py imports the random player (answer) and merge from here.
 """
 import json, os, random, sys, time
@@ -114,6 +115,9 @@ def play(g, view, players, seed4):
         out.append((k, e))
         ev = e.get("ev")
         if ev == "msg" and e["msg"]["t"] == "new_turn" and e.get("to", 0) == 0: turns += 1; st["acts"] = 0
+        if ev == "msg" and e["msg"]["t"] == "pos_change" and view == "split" and e["msg"]["pos"] & 0xA \
+                and e.get("to") != e["msg"]["con"] and e["msg"]["code"]:
+            problems.append(f"pos_change to face-down shows the code to the other player: {json.dumps(e['msg'])}")
         elif ev in ("prompt", "retry"):
             pr = e["prompt"]
             if "to" in e and e["to"] != pr["player"]: problems.append(f"prompt for {pr['player']} sent to {e['to']}")

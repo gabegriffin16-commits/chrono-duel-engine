@@ -234,6 +234,11 @@ json for_viewer(const json& src, int v) {
 		return m;
 	}
 	if(t == "set") { if(I(m["at"], "con") != v) m["code"] = 0; return m; }
+	if(t == "pos_change") {
+		// The core always writes the code; a card that is face-down afterwards stays unknown to the other player.
+		if(I(m, "con") != v && (I(m, "pos") & FACEDOWN)) m["code"] = 0;
+		return m;
+	}
 	if(t == "swap") {
 		if(I(m["at1"], "con") != v && hidden_place(m["at1"])) m["code1"] = 0;
 		if(I(m["at2"], "con") != v && hidden_place(m["at2"])) m["code2"] = 0;

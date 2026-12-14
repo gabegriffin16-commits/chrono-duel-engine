@@ -125,7 +125,8 @@ field / grave / removed / deck / extra, `pos`, `seq`, `materials`), `act` (`acti
 
 With `"view":"split"` (online) every event for one player carries `"to":0|1`; events without `"to"` (`end`, `error`,
 `started`...) are for both. The host sends each player only their events. What a player can't see is removed the way
-the YGOPro / EDOPro servers do it: the other player's drawn / added / Set / face-down / Extra Deck cards, hand shuffles,
+the YGOPro / EDOPro servers do it: the other player's drawn / added / Set / face-down / Extra Deck cards, position
+changes that leave a card face-down (the core always writes the code there), hand shuffles,
 cards they look at in their own Deck and their "select a card to..." hints show code 0 or aren't sent; prompts go to
 their player only (the other gets `{"ev":"waiting","player":p}`), with the other player's face-down cards as code 0.
 `tests/selfplay.py` checks this independently: each game is played twice with the same seed (all / split) and any card
