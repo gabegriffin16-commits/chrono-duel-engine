@@ -1,10 +1,15 @@
 # duel-engine
 
-The rules helper behind the md-duel app: it runs a two-player Yu-Gi-Oh! duel in the real rules engine and talks JSON
-lines. On the desktop the game runs it as a separate program over stdin/stdout; the iPhone build links it as a library
-(iOS apps can't start programs), with the same protocol through a small C API (see Library).
+The rules helper behind the Chrono Duel game: it runs a two-player Yu-Gi-Oh! duel in the real rules engine and talks
+JSON lines. On the desktop the game runs it as a separate program over stdin/stdout; the iPhone build links it as a
+library (iOS apps can't start programs), with the same protocol through a small C API (see Library).
 
-- License: **AGPL-3.0-or-later** (see `LICENSE`). This repository is the complete source of the helper.
+Also here, as separate programs / data the game uses:
+- `combo/`: the combo finder helper (`combo-engine.exe`: the practice bot's lines, hints, Find combos). See its README.
+- `carddata/`: `cards.json`, the Master Duel card list and Forbidden & Limited list the game reads, refreshed weekly by
+  `.github/workflows/update-cards.yml` (`carddata/update_card_db.py`).
+
+- License: **AGPL-3.0-or-later** (see `LICENSE`). This repository is the complete source of both helpers.
 - Rules engine: [edo9300/ygopro-core](https://github.com/edo9300/ygopro-core) (AGPL-3.0-or-later), built in at commit
   `38d04c9feb1a26617407091380634c87262fe3f8`, with its bundled Lua 5.4.
 - Card scripts: [ProjectIgnis/CardScripts](https://github.com/ProjectIgnis/CardScripts) (AGPL-3.0) and `cards.cdb` from

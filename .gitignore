@@ -1,5 +1,8 @@
 build/
+build-*/
 out/
+src-ext/
+deps/
 *.cdb
 *.zip
 __pycache__/
